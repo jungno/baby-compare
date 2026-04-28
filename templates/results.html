@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}{{ query }} 검색결과{% endblock %}
+
+{% block content %}
+<div class="results-page">
+  <div class="results-header">
+    <h2>
+      "{{ query }}" 검색결과
+      <span class="count">{{ products | length }}개</span>
+    </h2>
+    <div class="sort-options">
+      <a href="/search?q={{ query }}&sort=sim"
+         class="{{ 'active' if sort == 'sim' }}">관련순</a>
+      <a href="/search?q={{ query }}&sort=asc"
+         class="{{ 'active' if sort == 'asc' }}">낮은가격순</a>
+      <a href="/search?q={{ query }}&sort=dsc"
+         class="{{ 'active' if sort == 'dsc' }}">높은가격순</a>
+    </div>
+  </div>
+
+  {% if not products %}
+  <div class="empty-state">
+    <div class="empty-icon">🔍</div>
+    <p>검색 결과가 없습니다.<br>다른 검색어를 입력해 보세요.</p>
+    <a href="/" class="btn-primary">홈으로 돌아가기</a>
+  </div>
+  {% else %}
+  <div class="product-grid">
+    {% for product in products %}
+    <div class="product-card" data-id="{{ product.id }}">
+      <div class="product-image">
+        {% if product.image_url %}
+        <img src="{{ product.image_url }}" alt="{{ product.name }}" loading="lazy">
+        {% else %}
+        <div class="image-placeholder">
+          {{ get_category_icon(product.category) }}
+        </div>
+        {% endif %}
+        <button
+          class="compare-toggle"
+          data-id="{{ product.id }}"
+          data-name="{{ product.name | truncate(25) | e }}"
+          title="비교에 추가">
+          <span class="toggle-label">비교</span>
+        </button>
+      </div>
+      <div class="product-info">
+        <span class="product-brand">{{ product.brand or product.mall_name }}</span>
+        <h3 class="product-name">
+          <a href="/product/{{ product.id }}">{{ product.name | truncate(42) }}</a>
+        </h3>
+        {% if product.rating > 0 %}
+        <div class="product-rating">
+          <span class="stars">★ {{ "%.1f" | format(product.rating) }}</span>
+          <span class="review-count">({{ "{:,}".format(product.review_count) }})</span>
+        </div>
+        {% endif %}
+        <div class="product-price">
+          {% if product.price > 0 %}
+          {{ "{:,}".format(product.price) }}원
+          {% else %}
+          가격 미정
+          {% endif %}
+        </div>
+        <div class="product-actions">
+          <a href="/product/{{ product.id }}" class="btn-detail">상세보기</a>
+          {% if product.product_url and product.product_url != '#' %}
+          <a href="{{ product.product_url }}" target="_blank" rel="noopener" class="btn-buy">구매하기</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  updateCompareButtons();
+  updateCompareBar();
+
+  // 이벤트 위임으로 비교 버튼 처리
+  document.querySelectorAll('.compare-toggle').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      toggleCompare(parseInt(this.dataset.id), this.dataset.name);
+    });
+  });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}상품 비교{% endblock %}
+
+{% block content %}
+<div class="compare-page">
+  <div class="compare-header">
+    <h2>상품 비교</h2>
+    <a href="javascript:history.back()" class="btn-back">← 돌아가기</a>
+  </div>
+
+  {% if not products %}
+  <div class="empty-state">
+    <div class="empty-icon">⚖️</div>
+    <p>비교할 상품이 없습니다.<br>검색 결과에서 상품을 선택해주세요.</p>
+    <a href="/" class="btn-primary">홈으로 돌아가기</a>
+  </div>
+  {% elif products | length < 2 %}
+  <div class="empty-state">
+    <div class="empty-icon">⚖️</div>
+    <p>비교하려면 상품을 2개 이상 선택해야 합니다.</p>
+    <a href="javascript:history.back()" class="btn-primary">돌아가기</a>
+  </div>
+  {% else %}
+  <div class="compare-table-wrap">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th class="attr-col">항목</th>
+          {% for product in products %}
+          <th>
+            {% if product.image_url %}
+            <img src="{{ product.image_url }}" alt="{{ product.name }}">
+            {% else %}
+            <div class="image-placeholder-sm">
+              {{ get_category_icon(product.category) }}
+            </div>
+            {% endif %}
+            <div class="product-name-sm">{{ product.name | truncate(32) }}</div>
+          </th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="attr-label">가격</td>
+          {% for product in products %}
+          <td>
+            {% if product.price > 0 %}
+            <span class="{{ 'best-price' if product.price == min_price else '' }}">
+              {{ "{:,}".format(product.price) }}원
+              {% if product.price == min_price %}<br><small>최저가</small>{% endif %}
+            </span>
+            {% else %}
+            <span class="text-muted">가격 미정</span>
+            {% endif %}
+          </td>
+          {% endfor %}
+        </tr>
+        <tr>
+          <td class="attr-label">브랜드</td>
+          {% for product in products %}
+          <td>{{ product.brand or "-" }}</td>
+          {% endfor %}
+        </tr>
+        <tr>
+          <td class="attr-label">카테고리</td>
+          {% for product in products %}
+          <td>{{ product.category or "-" }}</td>
+          {% endfor %}
+        </tr>
+        <tr>
+          <td class="attr-label">평점</td>
+          {% for product in products %}
+          <td>
+            {% if product.rating > 0 %}
+            <span class="stars">★ {{ "%.1f" | format(product.rating) }}</span>
+            {% else %}-{% endif %}
+          </td>
+          {% endfor %}
+        </tr>
+        <tr>
+          <td class="attr-label">리뷰수</td>
+          {% for product in products %}
+          <td>{{ "{:,}".format(product.review_count) }}개</td>
+          {% endfor %}
+        </tr>
+        <tr>
+          <td class="attr-label">판매처</td>
+          {% for product in products %}
+          <td>{{ product.mall_name or "-" }}</td>
+          {% endfor %}
+        </tr>
+        <tr>
+          <td class="attr-label">설명</td>
+          {% for product in products %}
+          <td class="description-cell">{{ product.description or "-" }}</td>
+          {% endfor %}
+        </tr>
+        <tr>
+          <td class="attr-label">구매</td>
+          {% for product in products %}
+          <td>
+            {% if product.product_url and product.product_url != '#' %}
+            <a href="{{ product.product_url }}" target="_blank" rel="noopener" class="btn-buy-sm">
+              구매하기
+            </a>
+            {% else %}
+            <a href="/product/{{ product.id }}" class="btn-detail-sm">상세보기</a>
+            {% endif %}
+          </td>
+          {% endfor %}
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
