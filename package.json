@@ -1,0 +1,10 @@
+{
+  "name": "shared-react-mysql",
+  "private": true,
+  "scripts": {
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "frontend:dev": "npm --prefix frontend run dev",
+    "backend:dev": "npm --prefix backend run dev"
+  }
+}
