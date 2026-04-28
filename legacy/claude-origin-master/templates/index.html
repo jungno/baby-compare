@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}홈{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-inner">
+    <h1>육아용품 비교의 모든 것</h1>
+    <p>유모차, 카시트, 분유 등 다양한 육아용품을 한눈에 비교하세요</p>
+    <form class="search-form" action="/search" method="get">
+      <input type="text" name="q" placeholder="검색어를 입력하세요 (예: 유모차, 카시트)" autofocus>
+      <button type="submit">검색</button>
+    </form>
+    <div class="popular-tags">
+      <span>인기 검색어:</span>
+      <a href="/search?q=유모차">유모차</a>
+      <a href="/search?q=카시트">카시트</a>
+      <a href="/search?q=분유">분유</a>
+      <a href="/search?q=기저귀">기저귀</a>
+      <a href="/search?q=아기띠">아기띠</a>
+      <a href="/search?q=젖병">젖병</a>
+      <a href="/search?q=체온계">체온계</a>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature">
+    <div class="feature-icon">🔍</div>
+    <h3>실시간 가격 검색</h3>
+    <p>네이버 쇼핑 연동으로 최저가를 확인하세요</p>
+  </div>
+  <div class="feature">
+    <div class="feature-icon">⚖️</div>
+    <h3>상세 스펙 비교</h3>
+    <p>최대 4개 상품을 나란히 비교할 수 있어요</p>
+  </div>
+  <div class="feature">
+    <div class="feature-icon">⭐</div>
+    <h3>구매자 리뷰</h3>
+    <p>실제 구매자의 평점과 리뷰를 확인하세요</p>
+  </div>
+</section>
+{% endblock %}

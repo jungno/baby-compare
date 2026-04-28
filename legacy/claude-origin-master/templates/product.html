@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name | truncate(30) }}{% endblock %}
+
+{% block content %}
+<div class="product-page">
+  <a href="javascript:history.back()" class="btn-back">← 뒤로가기</a>
+
+  <div class="product-main">
+    <div class="product-image-wrap">
+      {% if product.image_url %}
+      <img src="{{ product.image_url }}" alt="{{ product.name }}">
+      {% else %}
+      <div class="image-placeholder-lg">
+        {{ get_category_icon(product.category) }}
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="product-detail-info">
+      <div class="product-meta">
+        {% if product.category %}
+        <span class="badge badge-blue">{{ product.category }}</span>
+        {% endif %}
+        {% if product.brand %}
+        <span class="badge badge-pink">{{ product.brand }}</span>
+        {% endif %}
+      </div>
+
+      <h1>{{ product.name }}</h1>
+
+      {% if product.rating > 0 %}
+      <div class="product-rating">
+        <span class="stars">★ {{ "%.1f" | format(product.rating) }}</span>
+        <span class="review-count">리뷰 {{ "{:,}".format(product.review_count) }}개</span>
+      </div>
+      {% endif %}
+
+      <div class="product-price-large">
+        {% if product.price > 0 %}
+        {{ "{:,}".format(product.price) }}원
+        {% else %}
+        가격 미정
+        {% endif %}
+      </div>
+
+      {% if product.description %}
+      <p class="product-description">{{ product.description }}</p>
+      {% endif %}
+
+      {% if product.mall_name %}
+      <div class="product-seller">🏪 판매처: {{ product.mall_name }}</div>
+      {% endif %}
+
+      <div class="product-actions-large">
+        <button
+          class="btn-compare"
+          id="compare-btn"
+          data-id="{{ product.id }}"
+          data-name="{{ product.name | truncate(25) | e }}">
+          비교에 추가
+        </button>
+        {% if product.product_url and product.product_url != '#' %}
+        <a href="{{ product.product_url }}" target="_blank" rel="noopener" class="btn-buy-large">
+          네이버에서 구매하기 →
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  updateCompareBar();
+  var btn = document.getElementById('compare-btn');
+  if (btn) {
+    refreshDetailCompareBtn(btn);
+    btn.addEventListener('click', function () {
+      toggleCompare(parseInt(this.dataset.id), this.dataset.name);
+      refreshDetailCompareBtn(this);
+    });
+  }
+});
+
+function refreshDetailCompareBtn(btn) {
+  var id = parseInt(btn.dataset.id);
+  var list = getCompareList();
+  var isIn = list.some(function (item) { return item.id === id; });
+  btn.textContent = isIn ? '비교에서 제거' : '비교에 추가';
+  btn.classList.toggle('active', isIn);
+}
+</script>
+{% endblock %}

@@ -66,3 +66,11 @@ npm run db:up
 npm run backend:dev
 npm run frontend:dev
 ```
+
+## Legacy Claude 작업물 활용
+
+기존 Claude 기반 구현(Flask/Jinja)은 아래에 스냅샷으로 보관되어 있습니다.
+
+- `legacy/claude-origin-master/`
+
+이 디렉토리는 참고용 자산입니다. 현재 메인 개발 흐름은 `frontend(React)` + `backend(Express)` 기준으로 진행하세요.

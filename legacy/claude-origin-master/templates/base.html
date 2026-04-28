@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}BabyCompare{% endblock %} — 육아용품 비교</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a href="/" class="logo">🍼 BabyCompare</a>
+      <form class="nav-search" action="/search" method="get">
+        <input type="text" name="q" placeholder="육아용품 검색..."
+               value="{{ request.query_params.get('q', '') }}">
+        <button type="submit">검색</button>
+      </form>
+    </nav>
+  </header>
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <!-- 비교 플로팅 바 -->
+  <div id="compare-bar" class="compare-bar hidden">
+    <div class="compare-bar-inner">
+      <span class="compare-count"></span>
+      <div class="compare-items" id="compare-items"></div>
+      <div class="compare-actions">
+        <button onclick="goCompare()">비교하기</button>
+        <button onclick="clearCompare()" class="btn-outline">초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/main.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
