@@ -1,0 +1,43 @@
+const products = [
+  {
+    id: 101,
+    name: 'Baby Carrier A',
+    brand: 'Comfy',
+    category: 'carrier',
+    price: 129000,
+    rating: 4.5,
+    reviewCount: 210,
+    specs: { weight: '720g', material: 'Cotton' },
+    pros: ['착용감 좋음', '가벼움'],
+    cons: ['가격이 조금 높음'],
+    sourceUrl: 'https://example.com/products/101',
+  },
+  {
+    id: 205,
+    name: 'Baby Stroller B',
+    brand: 'MoveX',
+    category: 'stroller',
+    price: 259000,
+    rating: 4.8,
+    reviewCount: 412,
+    specs: { weight: '6.2kg', fold: 'one-touch' },
+    pros: ['주행 안정성', '접기 쉬움'],
+    cons: ['부피가 큼'],
+    sourceUrl: 'https://example.com/products/205',
+  },
+  {
+    id: 309,
+    name: 'Baby Bottle Warmer C',
+    brand: 'Warmy',
+    category: 'warmer',
+    price: 59000,
+    rating: 4.2,
+    reviewCount: 158,
+    specs: { power: '220V', mode: '3-step' },
+    pros: ['가성비 좋음'],
+    cons: ['가열 속도 보통'],
+    sourceUrl: 'https://example.com/products/309',
+  },
+];
+
+module.exports = products;
